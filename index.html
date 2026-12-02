@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>M Fajar Ali — Full-Stack Developer, AI &amp; Automation Engineer</title>
+<meta name="description" content="Full-stack developer from Yogyakarta, Indonesia with 9+ years of production experience building web applications, payment integrations and AI systems for clients across the US, UK, Australia and New Zealand." />
+<meta name="theme-color" content="#04091c" />
+<meta property="og:title" content="M Fajar Ali — Full-Stack Developer, AI &amp; Automation Engineer" />
+<meta property="og:description" content="9+ years shipping production web applications, Stripe integrations, RAG systems and multi-agent automation." />
+<meta property="og:image" content="assets/fajar.webp" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23061634'/><text x='50' y='68' font-size='54' font-family='monospace' font-weight='700' fill='%2335e0ff' text-anchor='middle'>F</text></svg>" />
+<link rel="preload" href="assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fajar.webp" as="image" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<!-- ============ PRELOADER ============ -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader__inner">
+    <div class="preloader__mark">FA</div>
+    <div class="preloader__bar"><span id="preBar"></span></div>
+    <div class="preloader__pct" id="prePct">0%</div>
+  </div>
+</div>
+<script>
+/* safety net: if main.js never runs, the preloader must not trap the page */
+setTimeout(function () {
+  var p = document.getElementById('preloader');
+  if (p && !p.classList.contains('is-done')) {
+    p.classList.add('is-done');
+    document.body.classList.remove('is-locked');
+  }
+}, 5000);
+</script>
+
+<!-- ============ AMBIENT LAYERS ============ -->
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-circuit" aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <g class="circuit-lines">
+      <path d="M-20 140 H250 L330 220 H620" /><path d="M-20 300 H160 L240 380 H520 L600 300 H900" />
+      <path d="M1460 180 H1180 L1100 260 H840" /><path d="M1460 420 H1240 L1160 500 H900" />
+      <path d="M-20 620 H200 L280 540 H560" /><path d="M1460 700 H1200 L1120 620 H860" />
+      <path d="M720 920 V760 L800 680 V480" /><path d="M420 920 V800 L340 720 V560" />
+    </g>
+    <g class="circuit-dots">
+      <circle cx="330" cy="220" r="4" /><circle cx="620" cy="220" r="4" /><circle cx="240" cy="380" r="4" />
+      <circle cx="1100" cy="260" r="4" /><circle cx="1160" cy="500" r="4" /><circle cx="280" cy="540" r="4" />
+      <circle cx="1120" cy="620" r="4" /><circle cx="800" cy="680" r="4" /><circle cx="340" cy="720" r="4" />
+    </g>
+  </svg>
+</div>
+<div class="bg-orb bg-orb--a" aria-hidden="true"></div>
+<div class="bg-orb bg-orb--b" aria-hidden="true"></div>
+<div class="bg-noise" aria-hidden="true"></div>
+
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#top">
+    <span class="nav__mark">FA</span>
+    <span class="nav__name">M Fajar Ali</span>
+  </a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="#work" data-link>Work</a>
+    <a href="#experience" data-link>Experience</a>
+    <a href="#skills" data-link>Skills</a>
+    <a href="#about" data-link>About</a>
+    <a href="#contact" data-link>Contact</a>
+  </nav>
+  <a class="btn btn--ghost nav__resume magnetic" href="assets/M-Fajar-Ali-Resume.pdf" download>
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 3v12M7.5 11l4.5 4.5 4.5-4.5M4.5 19.5h15"/></svg>
+    <span>Resume</span>
+  </a>
+  <a class="btn btn--ghost nav__cta magnetic" href="#contact">
+    <span>Let's talk</span>
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </a>
+  <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#work" data-link>Work</a>
+  <a href="#experience" data-link>Experience</a>
+  <a href="#skills" data-link>Skills</a>
+  <a href="#about" data-link>About</a>
+  <a href="#contact" data-link>Contact</a>
+  <a href="assets/M-Fajar-Ali-Resume.pdf" download class="mobile-menu__resume">Download resume</a>
+</div>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <div class="pill reveal" data-reveal>
+        <span class="pill__dot"></span>
+        Available for remote work — any time zone
+      </div>
+
+      <h1 class="hero__title">
+        <span class="line"><span class="word">Full-stack</span> <span class="word">developer</span></span>
+        <span class="line"><span class="word">who</span> <span class="word">ships</span> <span class="word grad">complete</span></span>
+        <span class="line"><span class="word grad">products.</span></span>
+      </h1>
+
+      <p class="hero__sub reveal" data-reveal data-delay="120">
+        I'm <strong>Fajar</strong>, a developer from Yogyakarta, Indonesia with <strong>9+ years</strong> of production
+        experience — relational data models, REST APIs, auth and role-based access, admin tooling, dashboards and
+        responsive front ends, for clients across the US, UK, Australia and New&nbsp;Zealand.
+      </p>
+
+      <div class="hero__tags reveal" data-reveal data-delay="200">
+        <span>Next.js</span><span>React</span><span>TypeScript</span><span>Node.js</span>
+        <span>PostgreSQL</span><span>Stripe</span><span>RAG &amp; pgvector</span><span>AI agents</span>
+      </div>
+
+      <div class="hero__actions reveal" data-reveal data-delay="280">
+        <a class="btn btn--primary magnetic" href="#work">
+          <span>View selected work</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn--ghost magnetic" href="assets/M-Fajar-Ali-Resume.pdf" download>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 3v12M7.5 11l4.5 4.5 4.5-4.5M4.5 19.5h15"/></svg>
+          <span>Download resume</span>
+        </a>
+        <a class="btn btn--ghost magnetic" href="https://github.com/fajarAliM" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.1.82-.26.82-.58v-2.2c-3.34.73-4.04-1.42-4.04-1.42-.55-1.4-1.34-1.77-1.34-1.77-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.4 1.24-3.24-.13-.3-.54-1.53.12-3.18 0 0 1.01-.33 3.3 1.24a11.4 11.4 0 0 1 6 0c2.29-1.57 3.3-1.24 3.3-1.24.66 1.65.25 2.88.12 3.18.77.84 1.23 1.92 1.23 3.24 0 4.63-2.8 5.65-5.48 5.95.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.58A12 12 0 0 0 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+
+      <div class="hero__stats">
+        <div class="stat reveal" data-reveal data-delay="340"><b class="count" data-to="9" data-suffix="+">0</b><small>years in production</small></div>
+        <div class="stat reveal" data-reveal data-delay="400"><b class="count" data-to="8">0</b><small>shipped products</small></div>
+        <div class="stat reveal" data-reveal data-delay="460"><b class="count" data-to="4" >0</b><small>continents served</small></div>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <div class="portrait" id="portrait">
+        <div class="portrait__ring"></div>
+        <div class="portrait__ring portrait__ring--2"></div>
+        <div class="portrait__glow"></div>
+        <div class="portrait__frame">
+          <img src="assets/fajar.webp" alt="Portrait of M Fajar Ali" width="760" height="760" fetchpriority="high" decoding="async" />
+          <div class="portrait__scan"></div>
+        </div>
+        <div class="chip chip--1"><i></i>Next.js · TypeScript</div>
+        <div class="chip chip--2"><i></i>PostgreSQL · pgvector</div>
+        <div class="chip chip--3"><i></i>Stripe · Webhooks</div>
+      </div>
+    </div>
+  </div>
+
+  <a class="hero__scroll" href="#work" aria-label="Scroll to work">
+    <span class="hero__mouse"><i></i></span>
+    <span>Scroll</span>
+  </a>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>React</span><em>◆</em><span>Next.js</span><em>◆</em><span>TypeScript</span><em>◆</em><span>Node.js</span><em>◆</em>
+    <span>PostgreSQL</span><em>◆</em><span>Supabase</span><em>◆</em><span>Stripe</span><em>◆</em><span>RAG</span><em>◆</em>
+    <span>pgvector</span><em>◆</em><span>AI Agents</span><em>◆</em><span>Shopify</span><em>◆</em><span>React Native</span><em>◆</em>
+    <span>Vue · Nuxt</span><em>◆</em><span>Tailwind CSS</span><em>◆</em><span>AWS</span><em>◆</em><span>CI/CD</span><em>◆</em>
+  </div>
+  <div class="marquee__track" aria-hidden="true">
+    <span>React</span><em>◆</em><span>Next.js</span><em>◆</em><span>TypeScript</span><em>◆</em><span>Node.js</span><em>◆</em>
+    <span>PostgreSQL</span><em>◆</em><span>Supabase</span><em>◆</em><span>Stripe</span><em>◆</em><span>RAG</span><em>◆</em>
+    <span>pgvector</span><em>◆</em><span>AI Agents</span><em>◆</em><span>Shopify</span><em>◆</em><span>React Native</span><em>◆</em>
+    <span>Vue · Nuxt</span><em>◆</em><span>Tailwind CSS</span><em>◆</em><span>AWS</span><em>◆</em><span>CI/CD</span><em>◆</em>
+  </div>
+</div>
+
+<!-- ============ WORK ============ -->
+<section class="section" id="work">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-kicker reveal" data-reveal>01 — Selected work</span>
+      <h2 class="sec-title reveal" data-reveal data-delay="80">Products built<br /><span class="grad">end to end.</span></h2>
+      <p class="sec-lead reveal" data-reveal data-delay="160">
+        Live previews captured from the real sites. Hover a card to scroll the page inside it.
+      </p>
+    </header>
+
+    <div class="projects">
+
+      <!-- 1 -->
+      <article class="project project--wide reveal" data-reveal data-tilt>
+        <a class="project__shot" href="https://astdanceathletes.com" target="_blank" rel="noopener" aria-label="Open astdanceathletes.com">
+          <div class="browser">
+            <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url">astdanceathletes.com</span></div>
+            <div class="browser__view"><img src="assets/shots/ast.jpg" alt="Screenshot of astdanceathletes.com" loading="lazy" decoding="async" /></div>
+          </div>
+        </a>
+        <div class="project__body">
+          <div class="project__meta"><span class="project__year">04/2026 — 10/2026</span><span class="project__role">Full-Stack Developer</span></div>
+          <h3 class="project__title">AST Dance Athletes</h3>
+          <p class="project__kind">Athlete performance platform</p>
+          <p class="project__desc">
+            A performance and training platform for dance athletes, with athlete and coach dashboards, program and
+            progress tracking, messaging and analytics. Designed and built end to end — data model, role-based access,
+            dashboards and the responsive front end — and kept the data-heavy interface fast as record volume grew.
+          </p>
+          <ul class="chips">
+            <li>Next.js</li><li>React</li><li>TypeScript</li><li>Node.js</li><li>PostgreSQL</li>
+            <li>Tailwind CSS</li><li>Role-based access</li><li>Data viz</li>
+          </ul>
+          <a class="link-arrow" href="https://astdanceathletes.com" target="_blank" rel="noopener">
+            astdanceathletes.com
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="project project--wide project--flip reveal" data-reveal data-tilt>
+        <a class="project__shot" href="https://eternallyattuned.com" target="_blank" rel="noopener" aria-label="Open eternallyattuned.com">
+          <div class="browser">
+            <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url">eternallyattuned.com</span></div>
+            <div class="browser__view"><img src="assets/shots/eternally.jpg" alt="Screenshot of eternallyattuned.com" loading="lazy" decoding="async" /></div>
+          </div>
+        </a>
+        <div class="project__body">
+          <div class="project__meta"><span class="project__year">02/2026 — 05/2026</span><span class="project__role">Full-Stack Developer</span></div>
+          <h3 class="project__title">Eternally Attuned</h3>
+          <p class="project__kind">Knowledge-base chat platform · RAG</p>
+          <p class="project__desc">
+            A chat platform grounded in a curated knowledge base: it ingests documents, retrieves relevant context and
+            returns schema-validated answers. Hybrid retrieval over pgvector, a refusal and guardrail layer that keeps
+            the assistant inside its knowledge boundary, and a faithfulness eval set wired into CI so a grounding
+            regression fails the build instead of reaching users.
+          </p>
+          <ul class="chips">
+            <li>Node.js</li><li>PostgreSQL</li><li>pgvector</li><li>RAG</li><li>Structured outputs</li>
+            <li>Eval harness</li><li>OpenAI API</li><li>Anthropic API</li>
+          </ul>
+          <a class="link-arrow" href="https://eternallyattuned.com" target="_blank" rel="noopener">
+            eternallyattuned.com
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="project project--wide reveal" data-reveal data-tilt>
+        <a class="project__shot" href="https://circulatestuff.com" target="_blank" rel="noopener" aria-label="Open circulatestuff.com">
+          <div class="browser">
+            <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url">circulatestuff.com</span></div>
+            <div class="browser__view"><img src="assets/shots/circulate.jpg" alt="Screenshot of circulatestuff.com" loading="lazy" decoding="async" /></div>
+          </div>
+        </a>
+        <div class="project__body">
+          <div class="project__meta"><span class="project__year">06/2025 — 01/2026</span><span class="project__role">Full-Stack Developer</span></div>
+          <h3 class="project__title">Circulate Stuff</h3>
+          <p class="project__kind">Two-sided marketplace</p>
+          <p class="project__desc">
+            A marketplace where users list, browse and transact — accounts, real-time messaging, payments and payouts,
+            and an admin layer. Strict per-user data isolation with PostgreSQL row-level security, and Stripe payments
+            with idempotent webhook handling so duplicate events never double-charge or double-pay.
+          </p>
+          <ul class="chips">
+            <li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>Row-level security</li>
+            <li>Stripe</li><li>Webhooks</li><li>Real-time messaging</li>
+          </ul>
+          <a class="link-arrow" href="https://circulatestuff.com" target="_blank" rel="noopener">
+            circulatestuff.com
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- small grid -->
+      <article class="project project--card reveal" data-reveal data-tilt>
+        <a class="project__shot" href="https://apps.shopify.com/autopilotseo" target="_blank" rel="noopener" aria-label="Open AutopilotSEO on the Shopify App Store">
+          <div class="browser">
+            <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url">apps.shopify.com/autopilotseo</span></div>
+            <div class="browser__view"><img src="assets/shots/autopilotseo.jpg" alt="Screenshot of the AutopilotSEO Shopify app listing" loading="lazy" decoding="async" /></div>
+          </div>
+        </a>
+        <div class="project__body">
+          <div class="project__meta"><span class="project__year">05/2023 — 02/2025</span><span class="badge">Published app</span></div>
+          <h3 class="project__title">AutopilotSEO</h3>
+          <p class="project__kind">Shopify app · content automation</p>
+          <p class="project__desc">
+            A published Shopify app on a multi-agent content pipeline: a manager agent decomposes work and delegates to
+            research, generation and publishing specialists, with validation gates between stages.
+          </p>
+          <ul class="chips"><li>Node.js</li><li>Shopify</li><li>Multi-agent</li><li>Idempotency</li></ul>
+          <a class="link-arrow" href="https://apps.shopify.com/autopilotseo" target="_blank" rel="noopener">apps.shopify.com/autopilotseo
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
+      </article>
+
+      <article class="project project--card reveal" data-reveal data-tilt>
+        <div class="project__shot">
+          <div class="browser">
+            <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url">crowdline · multi-agent content pipeline</span></div>
+            <div class="browser__view browser__view--diagram">
+              <svg class="mockup" viewBox="0 0 640 400" role="img" aria-label="Diagram: a manager agent decomposes a task and delegates to research, generation and publishing agents, each passing a validation gate before the Shopify store">
+                <defs>
+                  <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#35e0ff"/><stop offset="1" stop-color="#2f6bff"/>
+                  </linearGradient>
+                </defs>
+                <g class="mockup__wire">
+                  <path d="M320 92 V128 M320 128 H140 V168 M320 128 H320 V168 M320 128 H500 V168"/>
+                  <path d="M140 232 V272 H320 M320 232 V272 M500 232 V272 H320"/>
+                  <path d="M320 302 V336"/>
+                </g>
+                <g class="mockup__node">
+                  <rect x="228" y="48" width="184" height="44" rx="12"/>
+                  <text x="320" y="75">Manager agent</text>
+                </g>
+                <g class="mockup__node mockup__node--sm">
+                  <rect x="62" y="168" width="156" height="64" rx="12"/>
+                  <text x="140" y="196">Research</text><text class="t2" x="140" y="215">gather sources</text>
+                </g>
+                <g class="mockup__node mockup__node--sm">
+                  <rect x="242" y="168" width="156" height="64" rx="12"/>
+                  <text x="320" y="196">Generate</text><text class="t2" x="320" y="215">structured output</text>
+                </g>
+                <g class="mockup__node mockup__node--sm">
+                  <rect x="422" y="168" width="156" height="64" rx="12"/>
+                  <text x="500" y="196">Publish</text><text class="t2" x="500" y="215">idempotent write</text>
+                </g>
+                <g class="mockup__node mockup__node--gate">
+                  <rect x="232" y="272" width="176" height="30" rx="8"/>
+                  <text x="320" y="292">validation gate</text>
+                </g>
+                <g class="mockup__node mockup__node--out">
+                  <rect x="236" y="336" width="168" height="38" rx="11"/>
+                  <text x="320" y="360">Shopify store</text>
+                </g>
+                <circle class="mockup__pulse" r="4" fill="#35e0ff">
+                  <animateMotion dur="3.4s" repeatCount="indefinite" path="M320 92 V128 H140 V168"/>
+                </circle>
+                <circle class="mockup__pulse" r="4" fill="#4da3ff">
+                  <animateMotion dur="3.4s" begin="1.1s" repeatCount="indefinite" path="M320 92 V168"/>
+                </circle>
+                <circle class="mockup__pulse" r="4" fill="#35e0ff">
+                  <animateMotion dur="3.4s" begin="2.2s" repeatCount="indefinite" path="M320 92 V128 H500 V168"/>
+                </circle>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="project__body">
+          <div class="project__meta"><span class="project__year">05/2023 — 02/2025</span><span class="badge">Shipped app</span></div>
+          <h3 class="project__title">Crowdline</h3>
+          <p class="project__kind">Shopify app · content automation</p>
+          <p class="project__desc">
+            Shipped and maintained as a publicly listed Shopify app running dependably at scale across merchant stores,
+            with idempotent handlers keyed on event ID, retry policies and a failed-state queue for recovery.
+            The App Store listing is no longer public, so the architecture is shown instead.
+          </p>
+          <ul class="chips"><li>Node.js</li><li>Webhooks</li><li>LLM APIs</li><li>Retry queues</li></ul>
+          <span class="link-arrow link-arrow--muted">Listing retired · architecture shown</span>
+        </div>
+      </article>
+
+      <article class="project project--card reveal" data-reveal data-tilt>
+        <a class="project__shot" href="https://zendure.com" target="_blank" rel="noopener" aria-label="Open zendure.com">
+          <div class="browser">
+            <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url">zendure.com</span></div>
+            <div class="browser__view"><img src="assets/shots/zendure.jpg" alt="Screenshot of zendure.com" loading="lazy" decoding="async" /></div>
+          </div>
+        </a>
+        <div class="project__body">
+          <div class="project__meta"><span class="project__year">07/2022 — 10/2022</span><span class="project__role">eCommerce Dev</span></div>
+          <h3 class="project__title">Zendure</h3>
+          <p class="project__kind">Shopify storefront · energy hardware</p>
+          <p class="project__desc">
+            Portable power stations, off-grid storage and home backup. Produced revenue-generating storefront solutions
+            that grew the customer base, with clean, intuitive shopping experiences across the catalogue.
+          </p>
+          <ul class="chips"><li>Shopify</li><li>Liquid</li><li>JavaScript</li><li>CRO</li></ul>
+          <a class="link-arrow" href="https://zendure.com" target="_blank" rel="noopener">zendure.com
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
+      </article>
+
+      <article class="project project--card reveal" data-reveal data-tilt>
+        <a class="project__shot" href="https://www.sertus.uk" target="_blank" rel="noopener" aria-label="Open sertus.uk">
+          <div class="browser">
+            <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url">sertus.uk</span></div>
+            <div class="browser__view"><img src="assets/shots/sertus.jpg" alt="Screenshot of sertus.uk" loading="lazy" decoding="async" /></div>
+          </div>
+        </a>
+        <div class="project__body">
+          <div class="project__meta"><span class="project__year">02/2019 — 04/2020</span><span class="project__role">UI/UX Developer</span></div>
+          <h3 class="project__title">Sertus Ltd</h3>
+          <p class="project__kind">Smoke ventilation manufacturer, UK</p>
+          <p class="project__desc">
+            Features and fixes in React, TypeScript and styled-components, working directly with the CEO and CTO on
+            customer requirements. Raised test coverage past 90% and designed solutions with five senior engineers.
+          </p>
+          <ul class="chips"><li>React</li><li>TypeScript</li><li>styled-components</li><li>90%+ coverage</li></ul>
+          <a class="link-arrow" href="https://www.sertus.uk" target="_blank" rel="noopener">sertus.uk
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
+      </article>
+
+      <article class="project project--card reveal" data-reveal data-tilt>
+        <a class="project__shot" href="https://www.signature.co.nz" target="_blank" rel="noopener" aria-label="Open signature.co.nz">
+          <div class="browser">
+            <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url">signature.co.nz</span></div>
+            <div class="browser__view"><img src="assets/shots/signature.jpg" alt="Screenshot of signature.co.nz" loading="lazy" decoding="async" /></div>
+          </div>
+        </a>
+        <div class="project__body">
+          <div class="project__meta"><span class="project__year">06/2017 — 11/2018</span><span class="project__role">Nuxt Frontend</span></div>
+          <h3 class="project__title">Signature Homes</h3>
+          <p class="project__kind">Fixed-price home building, New Zealand</p>
+          <p class="project__desc">
+            Contributed to the official website frontend in Vue.js and Nuxt.js — new pages and features, UI improvements
+            and ongoing maintenance — plus page-speed optimisation validated with PageSpeed Insights.
+          </p>
+          <ul class="chips"><li>Vue.js</li><li>Nuxt.js</li><li>Performance</li><li>SSR</li></ul>
+          <a class="link-arrow" href="https://www.signature.co.nz" target="_blank" rel="noopener">signature.co.nz
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
+      </article>
+
+      <a class="project project--card project--cta reveal" data-reveal data-tilt href="https://github.com/fajarAliM" target="_blank" rel="noopener">
+        <div class="project__cta-inner">
+          <svg viewBox="0 0 24 24" width="38" height="38" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.1.82-.26.82-.58v-2.2c-3.34.73-4.04-1.42-4.04-1.42-.55-1.4-1.34-1.77-1.34-1.77-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.4 1.24-3.24-.13-.3-.54-1.53.12-3.18 0 0 1.01-.33 3.3 1.24a11.4 11.4 0 0 1 6 0c2.29-1.57 3.3-1.24 3.3-1.24.66 1.65.25 2.88.12 3.18.77.84 1.23 1.92 1.23 3.24 0 4.63-2.8 5.65-5.48 5.95.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.58A12 12 0 0 0 12 .5Z"/></svg>
+          <h3>More on GitHub</h3>
+          <p>Side projects and prototypes — web3 interfaces, chat apps, landing pages, Ionic builds and storefronts.</p>
+          <span class="link-arrow">github.com/fajarAliM
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="section section--alt" id="experience">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-kicker reveal" data-reveal>02 — Experience</span>
+      <h2 class="sec-title reveal" data-reveal data-delay="80">Nine years,<br /><span class="grad">shipped.</span></h2>
+    </header>
+
+    <div class="timeline">
+      <div class="timeline__line"><span id="tlProgress"></span></div>
+
+      <article class="tl reveal" data-reveal>
+        <div class="tl__dot"></div>
+        <div class="tl__when">04/2026 — 10/2026</div>
+        <div class="tl__card">
+          <h3>Full-Stack Developer <span>· AST Dance Athletes</span></h3>
+          <p class="tl__kind">Athlete performance platform</p>
+          <ul>
+            <li>Designed and built the platform end to end: data model, role-based access for athletes and coaches, dashboards and analytics views, responsive front end.</li>
+            <li>Gave athletes a clear view of their training while giving coaches the tools to manage programs and monitor progress across their roster.</li>
+            <li>Kept the data-heavy interface fast and clean as record volume grew.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="tl reveal" data-reveal>
+        <div class="tl__dot"></div>
+        <div class="tl__when">02/2026 — 05/2026</div>
+        <div class="tl__card">
+          <h3>Full-Stack Developer <span>· Eternally Attuned</span></h3>
+          <p class="tl__kind">Knowledge-base chat platform</p>
+          <ul>
+            <li>Built the application end to end, from the document ingestion pipeline and data model through to the production response layer.</li>
+            <li>Implemented hybrid retrieval over pgvector so answers draw on the right passages rather than on model recall.</li>
+            <li>Enforced schema-validated responses plus a refusal and guardrail layer that keeps the assistant inside its knowledge boundary.</li>
+            <li>Wired a faithfulness evaluation set into CI, so a grounding regression fails the build instead of reaching users.</li>
+            <li>Handled secure server-side key management so provider credentials are never exposed to the client.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="tl reveal" data-reveal>
+        <div class="tl__dot"></div>
+        <div class="tl__when">06/2025 — 01/2026</div>
+        <div class="tl__card">
+          <h3>Full-Stack Developer <span>· Circulate Stuff</span></h3>
+          <p class="tl__kind">Two-sided marketplace</p>
+          <ul>
+            <li>Built the full application end to end, including the relational data model and the complete buy-and-sell flow across both sides of the market.</li>
+            <li>Enforced strict per-user data isolation using PostgreSQL row-level security.</li>
+            <li>Integrated Stripe payments and payouts with idempotent webhook handling, so duplicate events never double-charge or double-pay.</li>
+            <li>Delivered real-time messaging between buyers and sellers, plus the internal admin tooling.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="tl reveal" data-reveal>
+        <div class="tl__dot"></div>
+        <div class="tl__when">05/2023 — 02/2025</div>
+        <div class="tl__card">
+          <h3>Full-Stack Developer <span>· AutopilotSEO &amp; Crowdline</span></h3>
+          <p class="tl__kind">Published Shopify apps, content automation</p>
+          <ul>
+            <li>Shipped and maintained the work as two publicly listed Shopify apps running dependably at scale across merchant stores.</li>
+            <li>Engineered the backend for production reliability: idempotent handlers keyed on event ID, retry policies, and a failed-state queue for recovery.</li>
+            <li>Designed and built the multi-agent pipeline, with a manager agent that decomposes work and delegates to research, generation and publishing specialists.</li>
+            <li>Implemented tool and function calling with structured outputs and validation gates between stages.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="tl reveal" data-reveal>
+        <div class="tl__dot"></div>
+        <div class="tl__when">07/2022 — 10/2022</div>
+        <div class="tl__card">
+          <h3>eCommerce Developer <span>· Zendure</span></h3>
+          <p class="tl__kind">Shopify</p>
+          <ul>
+            <li>Produced revenue-generating storefront solutions that grew the customer base significantly.</li>
+            <li>Created clean, intuitive shopping experiences across the product catalogue.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="tl reveal" data-reveal>
+        <div class="tl__dot"></div>
+        <div class="tl__when">02/2019 — 04/2020</div>
+        <div class="tl__card">
+          <h3>UI/UX Developer, React <span>· Sertus Ltd</span></h3>
+          <ul>
+            <li>Delivered features and bug fixes with React, TypeScript and styled-components, working directly with the CEO and CTO on customer requirements.</li>
+            <li>Raised test coverage past 90% by writing unit tests for UI components and core functionality.</li>
+            <li>Collaborated with a cross-functional team of five senior engineers on solution design within the React ecosystem.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="tl reveal" data-reveal>
+        <div class="tl__dot"></div>
+        <div class="tl__when">06/2017 — 11/2018</div>
+        <div class="tl__card">
+          <h3>Nuxt Frontend Developer <span>· Signature Homes Ltd</span></h3>
+          <ul>
+            <li>Contributed to the official website frontend in Vue.js and Nuxt.js, adding pages and features, improving UI and maintaining the site.</li>
+            <li>Optimised frontend performance and page speed through best-practice code, validated with PageSpeed Insights.</li>
+            <li>Worked with the backend team to integrate APIs and services.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="section" id="skills">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-kicker reveal" data-reveal>03 — Tech skills</span>
+      <h2 class="sec-title reveal" data-reveal data-delay="80">The whole<br /><span class="grad">stack.</span></h2>
+    </header>
+
+    <div class="skills">
+      <div class="skill-card reveal" data-reveal data-tilt>
+        <div class="skill-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4" width="19" height="14" rx="2.5"/><path d="M2.5 8.5h19M6 20h12"/></svg>
+        </div>
+        <h3>Web Development</h3>
+        <ul class="chips chips--soft">
+          <li>React</li><li>Next.js</li><li>TypeScript</li><li>JavaScript</li><li>Tailwind CSS</li><li>HTML</li><li>CSS</li>
+          <li>Responsive design</li><li>Remix</li><li>Vue.js</li><li>Nuxt.js</li><li>Angular</li><li>Gatsby.js</li>
+          <li>Material UI</li><li>Ant Design</li><li>ChakraUI</li><li>Bootstrap</li><li>Dashboards &amp; data viz</li><li>Role-based access</li>
+        </ul>
+      </div>
+
+      <div class="skill-card reveal" data-reveal data-delay="80" data-tilt>
+        <div class="skill-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 17-5-5 5-5M15 7l5 5-5 5"/></svg>
+        </div>
+        <h3>Backend &amp; APIs</h3>
+        <ul class="chips chips--soft">
+          <li>Node.js</li><li>REST APIs</li><li>Webhooks</li><li>Idempotent event handling</li><li>Retries &amp; failed-state queues</li>
+          <li>Job queues</li><li>Python</li><li>Serverless functions</li><li>Edge functions</li><li>Server-side key management</li>
+          <li>Stripe payments &amp; payouts</li><li>Shopify app development</li><li>Laravel</li><li>PHP</li>
+        </ul>
+      </div>
+
+      <div class="skill-card reveal" data-reveal data-delay="160" data-tilt>
+        <div class="skill-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></svg>
+        </div>
+        <h3>Data &amp; Infrastructure</h3>
+        <ul class="chips chips--soft">
+          <li>PostgreSQL</li><li>Row-level security</li><li>Supabase</li><li>MongoDB</li><li>Firebase</li>
+          <li>AWS</li><li>Google Cloud</li><li>Azure</li><li>CI/CD</li><li>Git</li><li>SendGrid</li>
+        </ul>
+      </div>
+
+      <div class="skill-card reveal" data-reveal data-tilt>
+        <div class="skill-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+        </div>
+        <h3>Mobile &amp; Hybrid</h3>
+        <ul class="chips chips--soft">
+          <li>React Native</li><li>Flutter</li><li>Dart</li><li>Ionic Framework</li>
+        </ul>
+      </div>
+
+      <div class="skill-card reveal" data-reveal data-delay="80" data-tilt>
+        <div class="skill-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg>
+        </div>
+        <h3>AI &amp; LLM Engineering</h3>
+        <ul class="chips chips--soft">
+          <li>RAG</li><li>Vector search</li><li>pgvector</li><li>Hybrid retrieval</li><li>Embeddings</li><li>Semantic chunking</li>
+          <li>OpenAI API</li><li>Anthropic API</li><li>Prompt engineering</li><li>Context engineering</li><li>Structured outputs</li>
+          <li>JSON schema validation</li><li>Guardrails &amp; refusal layers</li><li>Evaluation harnesses</li>
+          <li>Faithfulness &amp; grounding evals</li><li>Evals in CI</li>
+        </ul>
+      </div>
+
+      <div class="skill-card reveal" data-reveal data-delay="160" data-tilt>
+        <div class="skill-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="3.5"/></svg>
+        </div>
+        <h3>AI Agents &amp; Automation</h3>
+        <ul class="chips chips--soft">
+          <li>AI agents</li><li>Multi-agent orchestration</li><li>Tool &amp; function calling</li>
+          <li>Task decomposition</li><li>Agentic workflows</li><li>Workflow automation</li><li>Scheduled pipelines</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section section--alt" id="about">
+  <div class="wrap">
+    <div class="about">
+      <div class="about__text">
+        <span class="sec-kicker reveal" data-reveal>04 — About</span>
+        <h2 class="sec-title reveal" data-reveal data-delay="80">How I<br /><span class="grad">build.</span></h2>
+        <p class="reveal" data-reveal data-delay="140">
+          I build web applications end to end: relational data models, REST APIs, authentication and role-based access,
+          admin tooling, dashboards and responsive front ends. Strong foundation in Next.js, React, TypeScript, Node.js
+          and PostgreSQL, with Vue.js, Nuxt.js and React Native across earlier product work.
+        </p>
+        <p class="reveal" data-reveal data-delay="200">
+          I ship integrations that handle money and data safely — Stripe payments and payouts, idempotent webhook
+          handling, PostgreSQL row-level security, server-side key management — and I engineer for reliability at scale:
+          event handlers keyed on event ID, retries, failed-state queues, and automated test and evaluation suites wired
+          into CI.
+        </p>
+        <p class="reveal" data-reveal data-delay="260">
+          LLM features get added where they earn their place: RAG over pgvector, schema-validated structured outputs,
+          guardrails, and agentic automation pipelines. Detail-oriented, responsive, and comfortable working full time
+          in any time zone.
+        </p>
+
+        <div class="about__facts">
+          <div class="fact reveal" data-reveal data-delay="300"><span>Based in</span><b>Yogyakarta, Indonesia</b></div>
+          <div class="fact reveal" data-reveal data-delay="340"><span>Working</span><b>Remote, any time zone</b></div>
+          <div class="fact reveal" data-reveal data-delay="380"><span>Clients across</span><b>US · UK · AU · NZ</b></div>
+        </div>
+      </div>
+
+      <aside class="about__side">
+        <div class="edu reveal" data-reveal data-delay="160">
+          <h3>Education</h3>
+          <div class="edu__item">
+            <b>Bachelor of Computer Science</b>
+            <span>University of Lampung</span>
+            <em>2012 — 2017</em>
+          </div>
+          <div class="edu__item">
+            <b>JavaScript Development</b>
+            <span>freeCodeCamp (online course)</span>
+            <em>2016</em>
+          </div>
+        </div>
+
+        <a class="gh-card reveal magnetic" data-reveal data-delay="220" href="https://github.com/fajarAliM" target="_blank" rel="noopener">
+          <div class="gh-card__top">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.1.82-.26.82-.58v-2.2c-3.34.73-4.04-1.42-4.04-1.42-.55-1.4-1.34-1.77-1.34-1.77-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.4 1.24-3.24-.13-.3-.54-1.53.12-3.18 0 0 1.01-.33 3.3 1.24a11.4 11.4 0 0 1 6 0c2.29-1.57 3.3-1.24 3.3-1.24.66 1.65.25 2.88.12 3.18.77.84 1.23 1.92 1.23 3.24 0 4.63-2.8 5.65-5.48 5.95.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.58A12 12 0 0 0 12 .5Z"/></svg>
+            <div><b>@fajarAliM</b><span>Code &amp; experiments</span></div>
+          </div>
+          <p>Side projects and prototypes — web3 UI, chat interfaces, landing pages, Ionic and gift-card storefronts.</p>
+          <span class="link-arrow">github.com/fajarAliM
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </span>
+        </a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section section--contact" id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <span class="sec-kicker reveal" data-reveal>05 — Contact</span>
+      <h2 class="contact__title reveal" data-reveal data-delay="80">
+        Let's build<br /><span class="grad">something solid.</span>
+      </h2>
+      <p class="contact__lead reveal" data-reveal data-delay="140">
+        Open to full-time remote roles and contract work. Tell me what you're building and I'll tell you
+        exactly how I'd ship it.
+      </p>
+
+      <div class="contact__grid">
+        <a class="contact-card reveal magnetic" data-reveal data-delay="180" href="mailto:fajaralim678@gmail.com">
+          <span class="contact-card__label">Email</span>
+          <b class="contact-card__value">fajaralim678@gmail.com</b>
+          <span class="contact-card__hint">Best for briefs &amp; proposals</span>
+        </a>
+        <a class="contact-card reveal magnetic" data-reveal data-delay="240" href="https://wa.me/6285709299905" target="_blank" rel="noopener">
+          <span class="contact-card__label">Phone / WhatsApp</span>
+          <b class="contact-card__value">+62 857-0929-9905</b>
+          <span class="contact-card__hint">Fastest reply</span>
+        </a>
+        <a class="contact-card reveal magnetic" data-reveal data-delay="300" href="https://github.com/fajarAliM" target="_blank" rel="noopener">
+          <span class="contact-card__label">GitHub</span>
+          <b class="contact-card__value">@fajarAliM</b>
+          <span class="contact-card__hint">Code &amp; experiments</span>
+        </a>
+        <div class="contact-card contact-card--static reveal" data-reveal data-delay="360">
+          <span class="contact-card__label">Location</span>
+          <b class="contact-card__value">Yogyakarta, Indonesia</b>
+          <span class="contact-card__hint">Remote, any time zone</span>
+        </div>
+      </div>
+
+      <div class="contact__resume reveal" data-reveal data-delay="420">
+        <a class="btn btn--primary magnetic" href="assets/M-Fajar-Ali-Resume.pdf" download>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 3v12M7.5 11l4.5 4.5 4.5-4.5M4.5 19.5h15"/></svg>
+          <span>Download resume (PDF)</span>
+        </a>
+        <a class="btn btn--ghost magnetic" href="assets/M-Fajar-Ali-Resume.pdf" target="_blank" rel="noopener">
+          <span>Open in browser</span>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span>© <span id="year">2026</span> M Fajar Ali — Full-Stack Developer, AI &amp; Automation Engineer</span>
+    <a href="#top" class="footer__top">Back to top
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+    </a>
+  </footer>
+</section>
+
+</main>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
