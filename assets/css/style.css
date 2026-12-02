@@ -671,7 +671,7 @@ body.has-cursor .cursor,body.has-cursor .cursor-dot{opacity:1}
 .contact{text-align:center;max-width:900px;margin-inline:auto}
 .contact__title{font-size:clamp(36px,7.4vw,80px);letter-spacing:-.05em;margin:12px 0 22px}
 .contact__lead{color:var(--ink-soft);font-size:16px;max-width:50ch;margin-inline:auto;margin-bottom:46px}
-.contact__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:left}
+.contact__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left}
 .contact-card{
   display:grid;gap:5px;padding:22px;border:1px solid var(--line);border-radius:var(--radius-sm);
   background:rgba(8,18,42,.5);
@@ -720,7 +720,6 @@ body.has-cursor .cursor,body.has-cursor .cursor-dot{opacity:1}
   .skills{grid-template-columns:repeat(2,1fr)}
   .about{grid-template-columns:1fr}
   .about__side{position:static}
-  .contact__grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:900px){
   .nav__links,.nav__cta,.nav__resume{display:none}
