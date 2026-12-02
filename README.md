@@ -81,7 +81,36 @@ Open `index.html` directly, or serve the folder:
 python -m http.server 8777
 ```
 
-## Deploying
+## Deploying to GitHub Pages
 
-It's a static site — Netlify, Vercel, GitHub Pages or any host will take the folder as-is. For
-GitHub Pages, push to a repo and enable Pages on the branch root.
+The site lives at `https://fajaralim.github.io` once it's pushed to a repository named exactly
+`<username>.github.io` on the `main` branch.
+
+1. Create the repository on GitHub — **Public**, name it `fajarAliM.github.io`, and add no README,
+   `.gitignore` or licence (this folder already has its own history).
+2. Point this folder at it and push:
+
+   ```
+   git remote add origin https://github.com/fajarAliM/fajarAliM.github.io.git
+   git push -u origin main
+   ```
+3. GitHub Pages turns itself on for a `<username>.github.io` repository. Check
+   **Settings -> Pages**: Source should read *Deploy from a branch*, branch `main`, folder `/ (root)`.
+4. First build takes a couple of minutes. Watch the **Actions** tab for the green tick, then open
+   `https://fajaralim.github.io`.
+
+Every later `git push` redeploys. If a change doesn't show up, it's almost always the browser cache —
+hard-reload with Ctrl+Shift+R.
+
+### Notes
+
+- `.nojekyll` is committed so GitHub serves the folder verbatim instead of running it through Jekyll.
+- Every asset path is relative and lower-case, which is what keeps it working on GitHub's
+  case-sensitive servers. Keep new filenames lower-case.
+- Commits in this repo are authored as `fajaralim678@gmail.com`. Add that address under
+  **GitHub -> Settings -> Emails** so they attribute to the account.
+
+## Other hosts
+
+It's a plain static folder, so Netlify, Vercel or Cloudflare Pages will take it as-is: no build
+command, publish directory `.`.
